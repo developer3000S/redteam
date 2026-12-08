@@ -1,0 +1,218 @@
+version: '3.8'
+
+services:
+  # CONFIG CORE - центральный конфиг
+  config:
+    image: alpine:latest
+    volumes:
+      - ./config:/etc/redteam:ro
+      - /disk/usb01:/disk/usb01:ro
+    command: tail -f /dev/null
+    networks:
+      - redteam-network
+
+  # БАЗА ДАННЫХ PostgreSQL
+  postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: redteam
+      POSTGRES_USER: redteam
+      POSTGRES_PASSWORD: redteam123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - /disk/usb01/db-data:/disk/db:ro
+    networks:
+      - redteam-network
+    profiles:
+      - full
+
+  # СЛУЖБА РАЗВЕДКИ (Recon/OSINT)
+  recon:
+    image: redteam/recon:1.0.0
+    build: .
+    volumes:
+      - ./recon:/code:ro
+      - reports-recon:/redteam/reports:rw
+    environment:
+      - RECON_MODE=fast  # быстрый/углубленный режим
+      - IN_SCOPE=*
+      - OUT_OF_SCOPE=*
+      - PROFILE=arm  # режим 'arm' для Raspberry Pi
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # СЛУЖБА ОФЕНСИВНОГО ПЕНТЕСТИНГА
+  offensive:
+    image: redteam/offensive:1.0.0
+    build: .
+    volumes:
+      - ./offensive:/code:ro
+      - reports-offensive:/redteam/reports:rw
+      - /disk/usb01:/disk/usb01:ro
+    environment:
+      - PROFILE=arm
+      - IN_SCOPE=192.168.1.0/24
+      - OUT_OF_SCOPE=192.168.1.100,192.168.1.101
+      - ALLOW_EGRESS=0
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # СЛУЖБА ПОСТ-ЭКСПЛУАТАЦИИ И КРИМИНАЛИСТИКИ
+  post-exploitation:
+    image: redteam/post-exploitation:1.0.0
+    build: .
+    volumes:
+      - ./post-exploitation:/code:ro
+      - reports-post-exploitation:/redteam/reports:rw
+      - /disk/usb01:/disk/usb01:ro
+    environment:
+      - PROFILE=arm
+      - EVIDENCE_STORAGE=/disk/usb01/evidence
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # СЛУЖБА АВТОНОМНЫХ АГЕНТОВ (C2/Agents)
+  c2-agents:
+    image: redteam/c2-agents:1.0.0
+    build: .
+    volumes:
+      - ./c2-agent:/code:ro
+      - reports-agents:/redteam/reports:rw
+    environment:
+      - PROFILE=arm
+      - AGENT_ORCHESTRATOR=strix
+      - CONFIG_FILE=/etc/redteam/config.yaml
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+      - postgres
+
+  # СЛУЖБА CLI ИНТЕРФЕЙСА
+  cli:
+    image: redteam/cli:1.0.0
+    build: .
+    volumes:
+      - ./cli:/code:ro
+      - reports-cli:/redteam/reports:rw
+    environment:
+      - LANG=ru
+      - CLI_UNIFIED=true
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # РАБОТА С УЯЗВИМОСТЯМИ (VulnMgmt)
+  vuln-mgmt:
+    image: redteam/vuln-mgmt:1.0.0
+    build: .
+    volumes:
+      - ./vuln-mgmt:/code:ro
+      - reports-vuln:/redteam/reports:rw
+      - /disk/usb01:/disk/usb01:ro
+    environment:
+      - PROFILE=arm
+      - SCANNER=vulnpilot
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # РАЗВЕДКА УГРОЗ (Intel/Threat)
+  intel:
+    image: redteam/intel:1.0.0
+    build: .
+    volumes:
+      - ./intel:/code:ro
+      - reports-intel:/redteam/reports:rw
+      - cve-db-data:/redteam/cve-data:rw
+    environment:
+      - PROFILE=arm
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # ИНФРАСТРУКТУРА (ARTEX Sandbox)
+  infra:
+    image: redteam/infra:1.0.0
+    build: .
+    volumes:
+      - ./infra:/code:ro
+      - egress-guard-config:/redteam/egress-guard:rw
+      - hardening-data:/redteam/hardening:rw
+    environment:
+      - PROFILE=arm
+      - EGRESS_GUARD=enabled
+      - HARDENING=enabled
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+  # АВТОНОМНЫЙ КОДИНГ-АГЕНТ (ZimZilla)
+  agent-tools:
+    image: redteam/agent-tools:1.0.0
+    build: .
+    volumes:
+      - ./agent-tools:/code:ro
+      - reports-zimzilla:/redteam/reports:rw
+    environment:
+      - PROFILE=arm
+      - TARGET=local_repo
+    networks:
+      - redteam-network
+    profiles:
+      - arm
+      - full
+    depends_on:
+      - config
+
+volumes:
+  postgres_data:
+  reports-recon:
+  reports-offensive:
+  reports-post-exploitation:
+  reports-agents:
+  reports-cli:
+  reports-vuln:
+  reports-intel:
+  reports-zimzilla:
+  cve-db-data:
+  egress-guard-config:
+  hardening-data:
+
+networks:
+  redteam-network:
+    driver: bridge

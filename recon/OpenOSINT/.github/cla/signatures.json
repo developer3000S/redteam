@@ -1,0 +1,44 @@
+{
+  "signedContributors": [
+    {
+      "name": "SonoTommy",
+      "id": 148005572,
+      "comment_id": 4842237809,
+      "created_at": "2026-06-30T10:11:39Z",
+      "repoId": 1230831838,
+      "pullRequestNo": 14
+    },
+    {
+      "name": "SonoTommy",
+      "id": 148005572,
+      "comment_id": 4842294477,
+      "created_at": "2026-06-30T10:17:30Z",
+      "repoId": 1230831838,
+      "pullRequestNo": 14
+    },
+    {
+      "name": "kriptoburak",
+      "id": 8755484,
+      "comment_id": 4936833449,
+      "created_at": "2026-07-10T15:22:42Z",
+      "repoId": 1230831838,
+      "pullRequestNo": 25
+    },
+    {
+      "name": "mikemikimike",
+      "id": 186855910,
+      "comment_id": 5162937901,
+      "created_at": "2026-08-03T06:13:04Z",
+      "repoId": 1230831838,
+      "pullRequestNo": 42
+    },
+    {
+      "name": "Dessalines39394",
+      "id": 245616256,
+      "comment_id": 5352701904,
+      "created_at": "2026-08-20T07:19:42Z",
+      "repoId": 1230831838,
+      "pullRequestNo": 47
+    }
+  ]
+}

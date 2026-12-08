@@ -1,0 +1,20 @@
+# Bundled practice target for Pentest Swarm AI.
+#
+# `pentestswarm scan --lab --lab-target mutillidae` writes and runs this compose
+# for you, then tears it down. Audit it, or run by hand:
+#
+#   docker compose -f deploy/lab/mutillidae/docker-compose.yml up -d
+#   # first run: open http://localhost:8085/set-up-database.php once
+#   until curl -sf http://localhost:8085/index.php >/dev/null; do sleep 3; done
+#   pentestswarm scan http://localhost:8085 --scope 127.0.0.1/32,localhost --swarm --follow
+#   docker compose -f deploy/lab/mutillidae/docker-compose.yml down -v
+#
+# OWASP Mutillidae II is a PHP app with deliberately vulnerable pages for the
+# OWASP Top 10, each at a selectable security level. The citizenstig/nowasp
+# all-in-one image bundles Apache+PHP+MySQL and binds only to 127.0.0.1.
+# NOTE: kept in sync with labMutillidaeCompose in cli/lab.go.
+services:
+  mutillidae:
+    image: citizenstig/nowasp:latest
+    ports:
+      - "127.0.0.1:8085:80"

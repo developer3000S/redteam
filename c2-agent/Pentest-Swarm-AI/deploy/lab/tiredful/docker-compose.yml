@@ -1,0 +1,8 @@
+# Tiredful API (payatu) — self-contained Django REST Framework practice target.
+# One-command: `pentestswarm scan --lab --lab-target tiredful --verify`.
+# Kept in sync with the embedded copy in cli/lab.go (labTiredfulCompose).
+services:
+  tiredful:
+    image: insecureapps/tiredful-api:latest
+    ports:
+      - "127.0.0.1:8000:8000"

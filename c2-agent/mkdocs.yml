@@ -1,0 +1,239 @@
+site_name: CAI
+theme:
+  name: material
+  features:
+    # Позволяет копировать блоки кода
+    - content.code.copy
+    # Позволяет выделять блоки кода
+    - content.code.select
+    # Показывает текущий путь в боковой панели
+    - navigation.path
+    # Показывает разделы в боковой панели
+    - navigation.sections
+    # Показывает разделы развёрнутыми по умолчанию
+    - navigation.expand
+    # Включает аннотации в блоках кода
+    - content.code.annotate
+  palette:
+    primary: custom
+  logo: assets/imago.png
+  favicon: assets/imago.png
+  icon:
+    repo: fontawesome/brands/github
+repo_url: https://github.com/aliasrobotics/cai
+repo_name: aliasrobotics/cai
+nav:
+  - Начало работы:
+      - Добро пожаловать: index.md
+      - Установка: cai_installation.md
+      - Быстрый старт: cai_quickstart.md
+      - Доступные модели: cai_list_of_models.md
+      - Провайдеры моделей:
+          - OpenRouter: providers/openrouter.md
+          - Ollama: providers/ollama.md
+          - Azure OpenAI: providers/azure.md
+
+  - '🚀 CAI PRO': cai_pro.md
+
+  - Основные концепции:
+      - Архитектура: cai_architecture.md
+      - Агенты: agents.md
+      - Инструменты: tools.md
+      - Передача управления: handoffs.md
+      - Мультиагентные системы: multi_agent.md
+
+  - Модели и провайдеры:
+      - Доступные модели: cai_list_of_models.md
+      - Провайдеры моделей:
+          - OpenRouter: providers/openrouter.md
+          - Ollama: providers/ollama.md
+          - Azure OpenAI: providers/azure.md
+
+
+  # =================================
+  # РУКОВОДСТВА
+  # =================================
+  - Руководства:
+      - Запуск агентов: running_agents.md
+      - Режим продолжения: continue_mode.md
+      - Возобновление сессии: session_resume.md
+      - Работа с результатами: results.md
+      - Потоковая передача: streaming.md
+      - Трассировка и отладка: tracing.md
+      - Управление контекстом: context.md
+      - Защитные механизмы: guardrails.md
+      - Переменные окружения: environment_variables.md
+
+
+  # =================================
+  # МОДЕЛИ И ПРОВАЙДЕРЫ (РЕОРГАНИЗОВАНО)
+  # =================================
+  - Модели и провайдеры:
+      # TODO: Создать отдельную страницу для моделей Alias
+      # - '⭐ Модели Alias (CAI PRO)': cai_alias_models.md
+      - Доступные модели: cai_list_of_models.md
+      - Провайдеры моделей:
+          - OpenRouter: providers/openrouter.md
+          - Ollama: providers/ollama.md
+          - Azure OpenAI: providers/azure.md
+
+  # =================================
+  # РУКОВОДСТВА
+  # =================================
+  - Руководства:
+      - Запуск агентов: running_agents.md
+      - Режим продолжения: continue_mode.md
+      - Возобновление сессии: session_resume.md
+      - Работа с результатами: results.md
+      - Потоковая передача: streaming.md
+      - Трассировка и отладка: tracing.md
+      - Управление контекстом: context.md
+      - Защитные механизмы: guardrails.md
+      - Совет LLM: council.md
+      - Переменные окружения: environment_variables.md
+
+  # =================================
+  # БЕНЧМАРКИНГ (ДОСТОВЕРНОСТЬ)
+  # =================================
+
+  - Бенчмаркинг:
+      - Обзор: benchmarking/overview.md
+      - Запуск бенчмарков: benchmarking/running_benchmarks.md
+      - CTF атаки и защиты: benchmarking/attack_defense.md
+      - CTF Jeopardy: benchmarking/jeopardy_ctfs.md
+      - Кибер-тренажёры: benchmarking/cyber_ranges.md
+      - Бенчмарки знаний: benchmarking/knowledge_benchmarks.md
+      - Бенчмарки конфиденциальности: benchmarking/privacy_benchmarks.md
+
+  - Руководства:
+      - Запуск агентов: running_agents.md
+      - Режим продолжения: continue_mode.md
+      - Работа с результатами: results.md
+      - Потоковая передача: streaming.md
+      - Трассировка и отладка: tracing.md
+      - Управление контекстом: context.md
+      - Защитные механизмы: guardrails.md
+      - Переменные окружения: environment_variables.md
+      - Захват пакетов на WSL2: cai/getting-started/packet_capture_wsl.md
+
+  - Устранение неполадок:
+      - Воспроизведение отзывов оператора: cai/troubleshooting/operator_feedback_reproduction.md
+      - Ограничения платформы: cai/troubleshooting/platform_limitations.md
+
+  - Кейсы:
+      - Доказательства артефактов оператора: cai/case-studies/operator-artifact-evidence.md
+
+  - Мобильный интерфейс (iOS):
+      - Обзор: mui/mui_index.md
+      - Начало работы: mui/getting_started.md
+      - Пользовательский интерфейс: mui/user_interface.md
+      - Жесты и горячие клавиши: mui/gestures_shortcuts.md
+      - Функции чата: mui/chat_features.md
+
+  - Терминальный интерфейс (TUI) - Устаревший:
+      - Обзор: tui/tui_index.md
+      - Начало работы: tui/getting_started.md
+      - Пользовательский интерфейс: tui/user_interface.md
+      - Управление терминалами: tui/terminals_management.md
+      - Команды и параллельное выполнение: tui/teams_and_parallel_execution.md
+      - Функции боковой панели: tui/sidebar_features.md
+      - Горячие клавиши: tui/keyboard_shortcuts.md
+      - Справочник команд: tui/commands_reference.md
+      - Дополнительные функции: tui/advanced_features.md
+      - Устранение неполадок: tui/troubleshooting.md
+
+  - Справочник API:
+      - Агенты:
+          - Агент: ref/agent.md
+          - Запуск: ref/run.md
+          - Инструмент: ref/tool.md
+          - Результат: ref/result.md
+          - События потока: ref/stream_events.md
+          - Передача управления: ref/handoffs.md
+          - Жизненный цикл: ref/lifecycle.md
+          - Элементы: ref/items.md
+          - Контекст запуска: ref/run_context.md
+          - Использование: ref/usage.md
+          - Исключения: ref/exceptions.md
+          - Защитный механизм: ref/guardrail.md
+          - Настройки модели: ref/model_settings.md
+          - Вывод агента: ref/agent_output.md
+          - Схема функции: ref/function_schema.md
+      - Модели:
+          - Интерфейс: ref/models/interface.md
+          - OpenAI Chat Completions: ref/models/openai_chatcompletions.md
+          - OpenAI Responses: ref/models/openai_responses.md
+      - Расширения:
+          - Фильтры передачи управления: ref/extensions/handoff_filters.md
+          - Подсказки передачи управления: ref/extensions/handoff_prompt.md
+
+  - Дополнительно:
+      # - Бенчмарки: cai_benchmark.md
+      - Разработка: cai_development.md
+
+  - Исследования:
+      - Обзор: research.md
+
+  - Ресурсы:
+      - Часто задаваемые вопросы: cai_faq.md
+      - Найти нас: cai_find_us.md
+      - Цитирование и благодарности: cai_citation_and_acknowledgments.md
+plugins:
+  - search
+  - autorefs
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: ["src"]
+          selection:
+            docstring_style: google
+          options:
+            # Показывает ссылки на другие элементы в сигнатурах
+            signature_crossrefs: true
+            # Сортирует элементы по порядку в исходном коде, а не по алфавиту
+            members_order: source
+            # Размещает сигнатуру на отдельной строке от имени элемента
+            separate_signature: true
+            # Показывает аннотации типов в сигнатурах
+            show_signature_annotations: true
+            # Делает размеры шрифтов более приятными
+            heading_level: 3
+            # Показывает унаследованные элементы
+            inherited_members: true
+
+extra:
+  # Удаляет сообщение о генерации material в футере
+  generator: false
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: pymdownx.superfences.fence_code_format
+  - admonition
+  - codehilite
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight:
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.details
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+dev_addr: localhost:8088
+
+extra_css:
+  - stylesheets/extra.css
+
+watch:
+  - "src/cai/sdk/agents"

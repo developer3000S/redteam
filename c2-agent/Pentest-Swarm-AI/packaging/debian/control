@@ -1,0 +1,21 @@
+Source: pentestswarm
+Section: utils
+Priority: optional
+Maintainer: Akhil Sharma <akhil@armur.ai>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.26~)
+Standards-Version: 4.6.2
+Homepage: https://github.com/Armur-Ai/Pentest-Swarm-AI
+Vcs-Git: https://github.com/Armur-Ai/Pentest-Swarm-AI.git
+Vcs-Browser: https://github.com/Armur-Ai/Pentest-Swarm-AI
+Rules-Requires-Root: no
+
+Package: pentestswarm
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: autonomous AI-agent penetration testing swarm
+ A swarm of AI agents performs reconnaissance, classifies findings, chains
+ vulnerabilities, and proves exploitation with a working proof-of-concept,
+ behind fail-closed scope, egress and authorization guardrails.
+ .
+ Self-hosted, model-agnostic, written in Go. This is the base packaging that
+ Kali Linux and Parrot OS (both Debian-derived) consume as well.

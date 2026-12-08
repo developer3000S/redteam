@@ -1,0 +1,31 @@
+# Pentest-Swarm listing watchlist — one GitHub PR/MR URL per line.
+# Lines starting with # are ignored. Add distro MR URLs here as they are filed
+# (Alpine aports, Fedora dist-git, etc.). The monitor reports any that flip to
+# MERGED or CLOSED since the last run.
+
+# --- Distro inclusion ---
+https://github.com/BlackArch/blackarch/pull/5161
+
+# --- Curated list PRs (self) ---
+https://github.com/enaqx/awesome-pentest/pull/799
+https://github.com/qazbnm456/awesome-web-security/pull/294
+https://github.com/Binject/awesome-go-security/pull/24
+https://github.com/wtsxDev/Penetration-Testing/pull/30
+https://github.com/e2b-dev/awesome-ai-agents/pull/2054
+https://github.com/cckuailong/awesome-gpt-security/pull/88
+https://github.com/insidetrust/awesome-ai-pentest/pull/6
+https://github.com/infosecn1nja/Red-Teaming-Toolkit/pull/71
+https://github.com/ottosulin/awesome-ai-security/pull/724
+https://github.com/ox01024/awesome-offensive-security-ai/pull/3
+https://github.com/hardsoftsecurity/Offensive-Security-Tools/pull/2
+https://github.com/itsmohitnarayan/awesome-bug-bounty/pull/10
+https://github.com/raphabot/awesome-cybersecurity-agentic-ai/pull/117
+
+# --- Curated list PRs (agent-assisted batch) ---
+https://github.com/arch3rPro/PentestTools/pull/44
+https://github.com/Muhammd/Awesome-Pentest/pull/9
+https://github.com/Johnson90512/Awesome-Security-Resources/pull/4
+https://github.com/Jenqyang/Awesome-AI-Agents/pull/823
+https://github.com/slavakurilyak/awesome-ai-agents/pull/1023
+https://github.com/jim-schwoebel/awesome_ai_agents/pull/590
+https://github.com/kaushikb11/awesome-llm-agents/pull/392

@@ -1,0 +1,20 @@
+# Pixi (DevSlop, web build) — one-command --lab target.
+# `pentestswarm scan --lab --lab-target pixi --verify`. Kept in sync with the
+# embedded copy in cli/lab.go (labPixiCompose).
+services:
+  pixidb:
+    image: mongo:4.4
+    healthcheck:
+      test: ["CMD","mongo","--eval","db.runCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  pixi:
+    image: insecureapps/pixi-app:latest
+    platform: linux/amd64
+    restart: on-failure
+    depends_on:
+      pixidb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:8000"

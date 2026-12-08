@@ -1,0 +1,28 @@
+# Bundled practice target for Pentest Swarm AI.
+#
+# `pentestswarm scan --lab --lab-target webgoat` writes and runs this same
+# compose file for you, then tears it down. This copy is here so you can audit
+# exactly what it starts, or run it by hand:
+#
+#   docker compose -f deploy/lab/webgoat/docker-compose.yml up -d
+#   until curl -sf http://localhost:8082/WebGoat/login >/dev/null; do sleep 5; done
+#   pentestswarm scan http://localhost:8082/WebGoat --scope 127.0.0.1/32,localhost --swarm --follow
+#   docker compose -f deploy/lab/webgoat/docker-compose.yml down -v
+#
+# OWASP WebGoat is a Spring-Boot lessons app covering a broad span of web flaws
+# (injection, broken auth, access control, XXE, insecure deserialization, SSRF,
+# JWT). Project: https://github.com/WebGoat/WebGoat (GPL-2.0). WEBGOAT_HOST and
+# WEBWOLF_HOST are set to 0.0.0.0 so the server binds beyond the container's
+# loopback and the published port works; it binds only to 127.0.0.1 on the host.
+# Boots slowly on first run, and most lessons need a registered login + lesson
+# state, so unauthenticated scanning sees a limited surface.
+#
+# NOTE: kept in sync with the embedded labWebGoatCompose const in cli/lab.go.
+services:
+  webgoat:
+    image: webgoat/webgoat:latest
+    environment:
+      - WEBGOAT_HOST=0.0.0.0
+      - WEBWOLF_HOST=0.0.0.0
+    ports:
+      - "127.0.0.1:8082:8080"

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Wrapper for trishul
+
+# Build the tool if needed
+if [ ! -f "/home/userwxads/soft/redteam/vuln-mgmt/Trishul/cli/trishul/trishul" ]; then
+    echo "Building trishul..."
+    cd "/home/userwxads/soft/redteam/vuln-mgmt/Trishul/cli/trishul" && go build -o "trishul" "cli/trishul/main.go"
+fi
+
+# Execute the tool
+exec "/home/userwxads/soft/redteam/vuln-mgmt/Trishul/cli/trishul/trishul" "$@"

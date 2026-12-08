@@ -1,0 +1,35 @@
+# Maintainer: Akhil Sharma <akhil@armur.ai>
+#
+# Arch User Repository (AUR) package, release-tarball based.
+# Submit to: ssh aur@aur.archlinux.org (git push to ssh://aur@aur.archlinux.org/pentestswarm.git)
+# goreleaser can also auto-publish this on each release via the `aurs:` block
+# in .goreleaser.yaml — this standalone PKGBUILD is the manual fallback.
+
+pkgname=pentestswarm
+pkgver=0.3.7
+pkgrel=1
+pkgdesc="Autonomous AI-agent penetration testing: a swarm of agents runs recon, chains vulnerabilities, and proves exploitation with a working PoC"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Armur-Ai/Pentest-Swarm-AI"
+license=('AGPL-3.0-or-later')
+makedepends=('go')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Armur-Ai/Pentest-Swarm-AI/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('2534a21510929d27e7c3eba2d514cbc6c2752a8f11ae6f52a5cb82b1a98c7aed')
+
+build() {
+  cd "Pentest-Swarm-AI-$pkgver"
+  export CGO_ENABLED=0
+  export GOFLAGS="-trimpath -mod=readonly -modcacherw"
+  go build -ldflags "-s -w -X main.version=$pkgver" -o pentestswarm ./cmd/pentestswarm/
+  ./pentestswarm man --dir ./man
+}
+
+package() {
+  cd "Pentest-Swarm-AI-$pkgver"
+  install -Dm755 pentestswarm "$pkgdir/usr/bin/pentestswarm"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  for f in man/*.1; do
+    install -Dm644 "$f" "$pkgdir/usr/share/man/man1/$(basename "$f")"
+  done
+}

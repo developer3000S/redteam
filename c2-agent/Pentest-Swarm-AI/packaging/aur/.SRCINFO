@@ -1,0 +1,13 @@
+pkgbase = pentestswarm
+	pkgdesc = Autonomous AI-agent penetration testing: a swarm of agents runs recon, chains vulnerabilities, and proves exploitation with a working PoC
+	pkgver = 0.3.7
+	pkgrel = 1
+	url = https://github.com/Armur-Ai/Pentest-Swarm-AI
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = go
+	source = pentestswarm-0.3.7.tar.gz::https://github.com/Armur-Ai/Pentest-Swarm-AI/archive/refs/tags/v0.3.7.tar.gz
+	sha256sums = 2534a21510929d27e7c3eba2d514cbc6c2752a8f11ae6f52a5cb82b1a98c7aed
+
+pkgname = pentestswarm

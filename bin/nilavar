@@ -1,0 +1,11 @@
+#!/bin/bash
+# Wrapper for Nilavar
+
+# Build the tool if needed
+if [ ! -f "/home/userwxads/soft/redteam/agent-tools/Nilavar/target/release/nilavar" ]; then
+    echo "Building Nilavar..."
+    cd "/home/userwxads/soft/redteam/agent-tools/Nilavar" && cargo build --release --bin nilavar
+fi
+
+# Execute the tool
+exec "/home/userwxads/soft/redteam/agent-tools/Nilavar/target/release/nilavar" "$@"

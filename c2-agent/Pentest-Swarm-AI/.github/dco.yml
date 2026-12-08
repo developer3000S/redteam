@@ -1,0 +1,8 @@
+# Configuration for the DCO GitHub App (https://github.com/dcoapp/app).
+# VERIFY these keys against https://github.com/dcoapp/app before relying on them;
+# the app's documented schema is the source of truth.
+require:
+  members: true
+allowRemediationCommits:
+  individual: true
+  thirdParty: false

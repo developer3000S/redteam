@@ -1,0 +1,24 @@
+# Bundled practice target for Pentest Swarm AI.
+#
+# `pentestswarm scan --lab --lab-target dvwa` writes and runs this same compose
+# file for you, then tears it down. This copy is here so you can audit exactly
+# what it starts, or run it by hand:
+#
+#   docker compose -f deploy/lab/dvwa/docker-compose.yml up -d
+#   until curl -sf http://localhost:8081/login.php >/dev/null; do sleep 3; done
+#   # first run: browse to /setup.php, log in admin/password, "Create / Reset Database"
+#   pentestswarm scan http://localhost:8081 --scope 127.0.0.1/32,localhost --swarm --follow
+#   docker compose -f deploy/lab/dvwa/docker-compose.yml down -v
+#
+# DVWA (Damn Vulnerable Web Application) is digininja's classic PHP/MySQL
+# teaching app — SQL injection, command injection, file upload, XSS, CSRF, file
+# inclusion and more, at adjustable security levels. Project:
+# https://github.com/digininja/DVWA (GPL-3.0). The maintained official image
+# bundles PHP + MySQL in one container and binds only to 127.0.0.1.
+#
+# NOTE: kept in sync with the embedded labDvwaCompose const in cli/lab.go.
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    ports:
+      - "127.0.0.1:8081:80"

@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# Debian packaging rules for pentestswarm.
+include /usr/share/dpkg/pkg-info.mk
+
+export CGO_ENABLED := 0
+export GOFLAGS := -trimpath -mod=readonly
+# Debian builds offline from the orig tarball; vendor the modules first with
+# `go mod vendor` so no network is needed at build time (see PACKAGING.md).
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -ldflags "-s -w -X main.version=$(DEB_VERSION_UPSTREAM)" \
+		-o pentestswarm ./cmd/pentestswarm/
+	./pentestswarm man --dir ./man
+
+override_dh_auto_install:
+	install -Dm0755 pentestswarm debian/pentestswarm/usr/bin/pentestswarm
+	for f in man/*.1; do \
+		install -Dm0644 "$$f" \
+			debian/pentestswarm/usr/share/man/man1/$$(basename "$$f"); \
+	done
+
+# No packaged test entry point yet.
+override_dh_auto_test:

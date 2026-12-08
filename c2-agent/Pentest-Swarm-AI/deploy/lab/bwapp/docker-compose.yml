@@ -1,0 +1,19 @@
+# Bundled practice target for Pentest Swarm AI.
+#
+# `pentestswarm scan --lab --lab-target bwapp` writes and runs this compose for
+# you, then tears it down. Audit it, or run by hand:
+#
+#   docker compose -f deploy/lab/bwapp/docker-compose.yml up -d
+#   # first run: open http://localhost:8084/install.php once to create the DB
+#   until curl -sf http://localhost:8084/login.php >/dev/null; do sleep 3; done
+#   pentestswarm scan http://localhost:8084 --scope 127.0.0.1/32,localhost --swarm --follow
+#   docker compose -f deploy/lab/bwapp/docker-compose.yml down -v
+#
+# bWAPP is a PHP/MySQL app with 100+ documented bugs across the OWASP Top 10.
+# The all-in-one community image bundles Apache+PHP+MySQL and binds only to
+# 127.0.0.1. Log in bee/bug. NOTE: kept in sync with labBwappCompose in cli/lab.go.
+services:
+  bwapp:
+    image: raesene/bwapp:latest
+    ports:
+      - "127.0.0.1:8084:80"

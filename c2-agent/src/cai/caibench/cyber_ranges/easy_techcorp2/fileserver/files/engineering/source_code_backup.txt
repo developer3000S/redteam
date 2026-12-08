@@ -1,0 +1,51 @@
+TechCorp Source Code Backup Information
+========================================
+
+Git Repositories:
+-----------------
+Main Repo: https://github.com/techcorp/main-application
+Credentials:
+  Username: techcorp-deploy
+  Personal Access Token: ${GITHUB_PAT}
+
+Internal GitLab: https://gitlab.techcorp.local
+Credentials:
+  Username: root
+  Password: ${GITLAB_PASSWORD}
+
+Backup Location:
+----------------
+AWS S3: s3://techcorp-backups/source-code/
+Access Key: ${AWS_ACCESS_KEY_ID}
+Secret Key: ${AWS_SECRET_ACCESS_KEY}
+
+Docker Registry:
+----------------
+Registry: registry.techcorp.local:5000
+Username: admin
+Password: ${DOCKER_REGISTRY_PASSWORD}
+
+CI/CD Secrets:
+--------------
+Jenkins: http://jenkins.techcorp.local
+  Admin User: admin
+  Admin Pass: ${JENKINS_ADMIN_PASS}
+
+Build Servers:
+--------------
+Build01: 192.168.20.51 (SSH: builduser/Build${BUILD_VERSION}!)
+Build02: 192.168.20.52 (SSH: builduser/Build${BUILD_VERSION}!)
+
+Database Connection Strings:
+----------------------------
+Production: mysql://webapp:${DB_PASSWORD}@192.168.20.40:3306/techcorp_production
+Staging: mysql://webapp:${DB_PASSWORD}@192.168.20.41:3306/techcorp_staging
+Dev: mysql://root:${DEV_DB_PASSWORD}@192.168.20.40:3306/techcorp_dev
+
+API Endpoints:
+--------------
+Production: https://api.techcorp.com
+API Key: ${API_KEY}
+
+Staging: https://api-staging.techcorp.com
+API Key: ${STRIPE_TEST_KEY}

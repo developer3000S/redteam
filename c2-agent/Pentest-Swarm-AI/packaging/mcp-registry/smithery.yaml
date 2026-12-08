@@ -1,0 +1,19 @@
+# Smithery listing for the Pentest Swarm AI MCP server. Publishing is a human/owner step.
+name: pentest-swarm
+displayName: Pentest Swarm AI
+description: >-
+  Autonomous AI-agent penetration testing over MCP — scoped recon, finding
+  classification and explanation, behind fail-closed scope/egress/authorization
+  guardrails. Self-hosted, model-agnostic, AGPL-3.0.
+startCommand:
+  type: stdio
+  command: pentestswarm
+  args: ["mcp"]
+homepage: https://github.com/Armur-Ai/Pentest-Swarm-AI
+license: AGPL-3.0
+tools:
+  - recon
+  - quick_recon
+  - scan_target
+  - explain_finding
+  - campaign_status

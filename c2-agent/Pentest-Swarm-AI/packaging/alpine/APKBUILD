@@ -1,0 +1,39 @@
+# Contributor: Akhil Sharma <akhil@armur.ai>
+# Maintainer: Akhil Sharma <akhil@armur.ai>
+#
+# Submit via a merge request to https://gitlab.alpinelinux.org/alpine/aports
+# (testing/ repository). Run `abuild checksum` to regenerate sha512sums after
+# bumping pkgver. `options=!check` until an upstream `go test` entry point is
+# wired for the packaged build.
+pkgname=pentestswarm
+pkgver=0.3.7
+pkgrel=0
+pkgdesc="Autonomous AI-agent penetration testing swarm: recon, exploit chaining, PoC"
+url="https://github.com/Armur-Ai/Pentest-Swarm-AI"
+arch="all"
+license="AGPL-3.0-or-later"
+makedepends="go"
+options="!check"
+source="$pkgname-$pkgver.tar.gz::https://github.com/Armur-Ai/Pentest-Swarm-AI/archive/refs/tags/v$pkgver.tar.gz"
+builddir="$srcdir/Pentest-Swarm-AI-$pkgver"
+
+build() {
+	cd "$builddir"
+	export CGO_ENABLED=0
+	export GOFLAGS="-trimpath -mod=readonly"
+	go build -ldflags "-s -w -X main.version=$pkgver" -o pentestswarm ./cmd/pentestswarm/
+	./pentestswarm man --dir ./man
+}
+
+package() {
+	cd "$builddir"
+	install -Dm755 pentestswarm "$pkgdir"/usr/bin/pentestswarm
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+	for f in man/*.1; do
+		install -Dm644 "$f" "$pkgdir"/usr/share/man/man1/"$(basename "$f")"
+	done
+}
+
+sha512sums="
+8e12bd8a06a2f1a4e9cf5ab59a3758f2636196d40f3e4dfedc7d899ed8dde1c82445bbffeb04d2965aa969b73499dae9182b1b6b8e9e8b41a31dedbe6fb6a791  pentestswarm-0.3.7.tar.gz
+"

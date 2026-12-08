@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.armur-ai/pentest-swarm",
+  "description": "Autonomous AI-agent penetration testing: a swarm of agents runs scoped reconnaissance, classifies findings, and explains them over MCP, behind fail-closed scope/egress/authorization guardrails.",
+  "repository": {
+    "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
+    "source": "github"
+  },
+  "version": "0.3.7",
+  "remotes": [],
+  "packages": [
+    {
+      "registry_type": "oci",
+      "identifier": "ghcr.io/armur-ai/pentestswarm",
+      "version": "0.3.7",
+      "transport": { "type": "stdio" },
+      "runtime_arguments": [
+        { "type": "positional", "value": "mcp", "description": "start the MCP server over stdio" }
+      ]
+    }
+  ],
+  "_meta": {
+    "tools": ["recon", "quick_recon", "scan_target", "explain_finding", "campaign_status"],
+    "note": "Validate against the current MCP Registry server.json schema before submitting; keep version in sync with the released tag."
+  }
+}

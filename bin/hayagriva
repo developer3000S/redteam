@@ -1,0 +1,11 @@
+#!/bin/bash
+# Wrapper for hayagriva
+
+# Build the tool if needed
+if [ ! -f "/home/userwxads/soft/redteam/recon/Hayagriva/cmd/hayagriva/hayagriva" ]; then
+    echo "Building hayagriva..."
+    cd "/home/userwxads/soft/redteam/recon/Hayagriva/cmd/hayagriva" && go build -o "hayagriva" "cmd/hayagriva/main.go"
+fi
+
+# Execute the tool
+exec "/home/userwxads/soft/redteam/recon/Hayagriva/cmd/hayagriva/hayagriva" "$@"

@@ -1,0 +1,64 @@
+# РАЗРЕШЕННОЕ ИСХОДНОЕ СОЕДИНЕНИЕ (Egress Allowlist)
+# DNS-белые списки для исходящего трафика из контейнеров
+# Копируйте в config/egress_allowlist.yaml для включения
+
+egress_allowlist:
+  dns_allowed:
+    - "*.in-scope.local"
+    - "*.example.com"
+    - "updates.kali.org"
+    - "deb.kali.org"
+    - "*.github.com"
+    - "*.pytorch.org"
+    - "*.tensorflow.org"
+    - "*.pypi.org"
+    - "*.conda.anaconda.org"
+    - "*.npmjs.com"
+    
+  http_requests_allowed_to:
+    - "*.updates.kali.org"
+    - "*.deb.kali.org"
+    - "*.github.com"
+    - "*.registry.npmjs.org"
+    
+  forbidden_ports:
+    - 8080
+    - 9050
+    - 443
+    - 4444
+    - 5555
+    - 6666
+    - 7777
+    - 8888
+    - 9999
+    - 12345
+    - 23
+    
+  # Разрешить только определенные DNS-серверы
+  dns_servers:
+    - "8.8.8.8"           # Google
+    - "8.8.4.4"           # Google
+    - "1.1.1.1"           # Cloudflare
+    - "1.0.0.1"           # Cloudflare
+
+  # Тор (только после явного разрешения)
+  tor_allowed: false
+
+  # Локальные сети (разрешить трафик только в локальную подсеть)
+  allowed_local_nets:
+    - "192.168.1.0/24"
+    - "10.0.0.0/8"
+
+  # Исключения для определенных сервисов (для тестов)
+  service_whitelists:
+    test_cases:
+      mandatory_services:
+        - "www.example.com"
+      exclude_services:
+        - "malicious.example.com"
+
+# Режим работы
+mode: "strict"  # "strict", "semi-relaxed", "disabled"
+
+# Разрешить DNS-запросы только в разрешенные домены
+dns_only: true
